@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sayang 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #3b2a1a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        font-family: 'Comic Neue', cursive;
+        text-align: center;
+        overflow-x: hidden;
+    }
+
+    .container {
+        background-color: #d2b48c;
+        padding: 40px 30px;
+        border-radius: 30px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        width: 90%;
+        max-width: 600px;
+    }
+
+    /* IMAGE STYLE */
+    .profile-img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #8b5e3c;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        color: #2b1b10;
+        margin-bottom: 15px;
+        font-size: 2.5em;
+    }
+
+    p {
+        color: #3b2a1a;
+        margin-bottom: 30px;
+        font-size: 1.5em;
+    }
+
+    button {
+        background-color: #8b5e3c;
+        border: none;
+        padding: 18px 40px;
+        font-size: 20px;
+        border-radius: 40px;
+        cursor: pointer;
+        color: white;
+        transition: 0.3s;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    button:hover {
+        background-color: #6f452b;
+        transform: scale(1.05);
+    }
+
+    .heart {
+        position: absolute;
+        color: #c9a27e;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(100vh); opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    @media (max-width: 400px) {
+        h1 { font-size: 2em; }
+        p { font-size: 1.2em; }
+        button { padding: 12px 25px; font-size: 16px; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- 🔥 GAMBAR KAU LETAK SINI -->
+    <img src="me.jpg" alt="my picture" class="profile-img">
+
+    <h1>hi sayang 🤎</h1>
+    <p>happy birthday sayang</p>
+
+    <button onclick="openLove()">💌</button>
+</div>
+
+<script>
+function openLove() {
+    window.location.href = "love.html";
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "🤎";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>

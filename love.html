@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>baby💞</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #3b2a1a; /* dark brown */
+        font-family: 'Comic Neue', cursive;
+        text-align: center;
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    .gallery {
+        margin: 20px auto;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .top-images {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .top-images img {
+        width: 45%;
+        max-width: 200px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        transition: 0.3s;
+    }
+
+    .top-images img:hover {
+        transform: scale(1.05);
+    }
+
+    /* LOVE BOX */
+    .love-box {
+        background: #d2b48c; /* light brown */
+        padding: 40px 25px;
+        border-radius: 30px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        color: #2b1b10;
+        width: 90%;
+        max-width: 500px;
+    }
+
+    .love-box h1 {
+        color: #2b1b10;
+        margin-bottom: 15px;
+        font-size: 28px;
+    }
+
+    .love-box p {
+        font-size: 16px;
+        margin: 10px 0;
+        line-height: 1.5;
+        color: #3b2a1a;
+    }
+
+    /* BACK BUTTON */
+    .back-button {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 8px 16px;
+        font-size: 14px;
+        background-color: #8b5e3c;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+        transition: 0.2s;
+    }
+
+    .back-button:hover {
+        background-color: #6f452b;
+    }
+
+    /* FALLING HEARTS (neutral brown hearts) */
+    .heart {
+        position: absolute;
+        top: -10px;
+        color: #c9a27e;
+        font-size: 20px;
+        animation: fall linear forwards;
+        pointer-events: none;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="gallery">
+
+    <div class="top-images">
+        <img src="pic1.jpg" alt="pic1">
+        <img src="pic2.jpg" alt="pic2">
+    </div>
+
+    <div class="love-box">
+        <h1>hi sayang 🤎</h1>
+
+        <p>happy 18th birthday, nica 🤎✨ today marks such a special moment in your life as you step into adulthood, and i just want you to know how truly proud i am of the person you are becoming. you have such a beautiful heart, a smile that can brighten even the darkest days, and a soul that makes everything around you feel warmer and better. i’m so grateful to have you in my life, and i cherish every memory, every laugh, and every little moment we share.</p>
+
+        <p>thank you for loving me, sayang 🤎 it means more to me than i can ever explain. as you turn 18, i hope this new chapter brings you endless happiness, amazing opportunities, and dreams that come true one by one. no matter where life takes you, i’ll always be here cheering for you, supporting you, and loving you quietly in my own way. you deserve all the love, peace, and joy in the world, nica.</p>
+
+        <p>i love you sayang 🤎</p>
+    </div>
+
+    <a href="index.html" class="back-button">back to home</a>
+
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+window.addEventListener("load", function() {
+    music.play().catch(() => {
+        document.body.addEventListener("click", function() {
+            music.play();
+        }, { once: true });
+    });
+});
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "🤎";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
